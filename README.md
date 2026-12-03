@@ -2,6 +2,8 @@
 
 Convierte un canal privado de Telegram en almacenamiento accesible mediante WebDAV. Está pensado para acceder a archivos grandes y reproducir vídeos en streaming con clientes como Jellyfin, Kodi o rclone.
 
+> **Origen del proyecto:** este repositorio parte del código de [TGFS, creado por TheodoreKrypton](https://github.com/TheodoreKrypton/tgfs), un proyecto que convierte Telegram en un servidor WebDAV. Este repositorio es una adaptación mantenida por separado: incorpora cambios propios, ajustes para despliegue con Docker y correcciones, entre ellas la descarga por rangos de Pyrogram. Todo el mérito del proyecto original corresponde a su autor; consulta el repositorio original para conocer su evolución y licencia.
+
 > **Importante:** TelegramDrive no convierte Telegram en un disco local real. Los archivos siguen almacenados en Telegram y se descargan bajo demanda. Para Jellyfin funciona como origen remoto; no es recomendable usarlo como destino de descarga de qBittorrent.
 
 ## Qué necesitas
