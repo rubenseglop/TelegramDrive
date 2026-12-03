@@ -1,0 +1,35 @@
+telegram:
+  api_id: '123456'
+  api_hash: REPLACE_WITH_YOUR_API_HASH
+  bot:
+    session_file: test_bot.session
+    tokens:
+    - REPLACE_WITH_YOUR_BOT_TOKEN
+  private_file_channel:
+  - '114514'
+  - '1919810'
+tgfs:
+  users:
+    test_user:
+      password: CHANGE_ME
+      readonly: false
+  download:
+    chunk_size_kb: 512
+  jwt:
+    secret: REPLACE_WITH_RANDOM_SECRET
+    algorithm: HS256
+    life: 3600
+  metadata:
+    '114514':
+      name: test-notes-1
+      type: pinned_message
+    '1919810':
+      name: test-notes-2
+      type: github_repo
+      github_repo:
+        repo: test_user/test_repo
+        commit: branch
+        access_token: REPLACE_WITH_GITHUB_TOKEN
+  server:
+    host: localhost
+    port: 8080

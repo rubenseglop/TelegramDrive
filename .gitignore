@@ -1,0 +1,16 @@
+config.yaml
+/**/__pycache__/
+.idea
+.vscode/
+CLAUDE.md
+dist/
+coverage.xml
+.coverage
+
+# TelegramDrive: datos privados
+.env
+*.session
+*.session-journal
+*.session-shm
+*.session-wal
+*.log

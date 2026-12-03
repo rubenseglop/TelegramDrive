@@ -1,0 +1,26 @@
+telegram:
+  api_id: '123456'
+  api_hash: REPLACE_WITH_YOUR_API_HASH
+  bot:
+    session_file: bot.session
+    tokens:
+    - REPLACE_WITH_YOUR_BOT_TOKEN
+  private_file_channel: tgfsdemo
+  lib: pyrogram
+tgfs:
+  users: null
+  download:
+    chunk_size_kb: 1024
+  jwt:
+    secret: REPLACE_WITH_RANDOM_SECRET
+    algorithm: HS256
+    life: 604800
+  metadata:
+    type: github_repo
+    github_repo:
+      repo: tgfs-demo/tgfs-demo
+      commit: master
+      access_token: REPLACE_WITH_GITHUB_TOKEN
+  server:
+    host: 0.0.0.0
+    port: 1900
