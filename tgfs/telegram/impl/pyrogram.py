@@ -253,27 +253,42 @@ class PyrogramAPI(ITDLibClient):
         if not message.document:
             raise UnDownloadableMessage(message.id)
 
+        if req.begin < 0 or req.end < req.begin:
+            raise TechnicalError(
+                f"Invalid range: begin={req.begin}, end={req.end}"
+            )
+
         bytes_to_read = req.end - req.begin + 1
 
+        # Pyrogram expects offset in 1 MiB blocks, not bytes.
+        # Start at the containing block and discard its leading bytes.
+        first_block = req.begin // (1024 * 1024)
+        skip_bytes = req.begin % (1024 * 1024)
+
         async def chunks():
-            rest = bytes_to_read
+            remaining = bytes_to_read
+            skip_remaining = skip_bytes
 
-            if req.end < req.begin:
-                raise TechnicalError(
-                    f"Invalid range: end must be greater than or equal to begin, got begin={req.begin} end={req.end}"
-                )
-
-            if res := self._client.get_file(
+            async for chunk in self._client.get_file(
                 file_id=file_id.FileId.decode(message.document.file_id),
-                offset=req.begin,
+                offset=first_block,
             ):
-                async for chunk in res:
-                    if len(chunk) > rest:
-                        chunk = chunk[:rest]
+                if skip_remaining:
+                    if len(chunk) <= skip_remaining:
+                        skip_remaining -= len(chunk)
+                        continue
+                    chunk = chunk[skip_remaining:]
+                    skip_remaining = 0
+
+                if len(chunk) > remaining:
+                    chunk = chunk[:remaining]
+
+                if chunk:
                     yield chunk
-                    rest -= len(chunk)
-                    if rest <= 0:
-                        break
+                    remaining -= len(chunk)
+
+                if remaining <= 0:
+                    break
 
         return DownloadFileResp(chunks=chunks(), size=bytes_to_read)
 
